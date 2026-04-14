@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>إدارة البنية المؤسسية | الذراع الاستراتيجي لقطاع التقنية</title>
+    <!-- Google Fonts: Cairo (حديثة ومناسبة للعربية) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (أيقونات) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* تنسيق عام */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* الهيدر والتنقل */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* الأزرار والبطاقات */
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* الأقسام */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: #2563eb;
+            margin-top: 8px;
+            border-radius: 4px;
+        }
+        .section-sub {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 45px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eef2ff;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .card i {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .timeline-item {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border-right: 5px solid #2563eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        .timeline-item h3 {
+            color: #1e293b;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .value-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .value-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .value-item i {
+            font-size: 2rem;
+            color: #2563eb;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <h1>إدارة البنية المؤسسية</h1>
+            <p>الذراع الاستراتيجي والتخطيطي لقطاع التقنية</p>
+        </div>
+        <div class="nav-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#when">إمتى نبدأ؟</a>
+            <a href="#how">كيف نعمل</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#roadmap">خريطة الطريق</a>
+            <a href="#contact">اتصل بنا</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- القسم الرئيسي (الصفحة الرئيسية) -->
+    <section id="home" style="padding-top: 80px;">
+        <div class="container">
+            <div style="max-width: 800px;">
+                <span class="badge" style="background:#2563eb20; color:#2563eb;">#بنية_رقمية_قوية</span>
+                <h1 class="section-title" style="font-size: 2.8rem;">منتج تقني مميز <br> يبدأ من بنية مؤسسية قوية</h1>
+                <p class="section-sub">نحن الذراع الاستراتيجي والتخطيطي لقطاع التقنية. نعمل على أن كل الأنشطة والمنتجات التقنية – سواء لموظفينا وزمايلنا أو للعملاء الخارجيين – تكون مرتكزة على بنية مؤسسية رقمية قوية: خطط، خرائط طريق، وحوكمة من البداية للتشغيل.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#when" class="btn">تعرف على موعد البدء</a>
+                    <a href="#contact" class="btn btn-outline">اطلب تقييم سريع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- إمتى نبدأ شغلنا؟ (إجابة السؤال الرئيسي) -->
+    <section id="when" style="background: #f1f5f9;">
+        <div class="container">
+            <h2 class="section-title">إمتى نبدأ شغلنا؟</h2>
+            <p class="section-sub">الإجابة المباشرة: الشغل يبدأ <strong>علطول (من النهاردة)</strong>، لكن على مراحل – مش مرة واحدة.</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="badge">المرحلة الأولى (الأسبوع 1-4) – البدء فورًا</div>
+                    <h3>🚀 تأسيس سريع</h3>
+                    <p>نحدد الأولويات (أهم المنتجات)، نعمل تقييم سريع للوضع الحالي، نشكل لجنة حوكمة صغيرة، ونكتب مبادئ حوكمة بسيطة تمشي عليها الفرق من دلوقتي.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="badge">المرحلة التانية (الشهر 2-6) – شغل متوازي</div>
+                    <h3>⚙️ بناء واستراتيجية</h3>
+                    <p>نبني الاستراتيجية وخرائط الطريق في نفس الوقت اللي الفرق بتشتغل فيه على المنتجات. ننزل سياسات وإجراءات أساسية (نسخة أولى)، ونبدأ نقيس الأداء بمؤشرات بسيطة.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="badge">المرحلة التالتة (بعد 6 شهور) – نضج واستدامة</div>
+                    <h3>📈 تحسن مستمر</h3>
+                    <p>نراجع نفسنا ونشوف الفجوات بيننا وبين الأيزو (ISO 9000, 20000)، نخلي الحوكمة أوتوماتيكية، ونفضل نتحسن حسب القيمة اللي بنقدمها.</p>
+                </div>
+            </div>
+            <div style="background: #dbeafe; border-radius: 20px; padding: 20px; margin-top: 30px; text-align: center;">
+                <p style="font-weight: 700; margin:0;">📌 خلاصة للمدير التنفيذي: منستنيش المشاريع تخلص – نبدأ علطول بقواعد بسيطة، ونبني ونشغل في نفس الوقت. التأخير يعني تراكم مشاكل تقنية وحوكمة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- كيف نعمل (المنهجية) -->
+    <section id="how">
+        <div class="container">
+            <h2 class="section-title">إحنا بنشتغل إزاي؟</h2>
+            <p class="section-sub">بنحقق أهدافنا بـ 4 خطوات بسيطة وفعالة</p>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-map"></i>
+                    <h3>استراتيجية وخرائط طريق</h3>
+                    <p>نحط الاستراتيجية وخرائط الطريق اللي تخلّي الكل عارف رايح على فين.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-gavel"></i>
+                    <h3>أطر الحوكمة</h3>
+                    <p>نبني أطر الحوكمة والسياسات والمبادئ اللي تنظم الشغل.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>جودة موثقة</h3>
+                    <p>نضمن الجودة بعمليات وإجراءات موثقة تخلي الشغل يستمر.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>متابعة وتحسين مستمر</h3>
+                    <p>نراجع ونقيس القيمة باستمرار ونحسن كل المخرجات.</p>
+                </div>
+            </div>
+            <p style="margin-top: 30px; background: #eef2ff; padding: 16px; border-radius: 28px; text-align: center;"><strong>الناتج:</strong> اتفاقيات مستوى خدمة (SLAs) وتقارير أداء ناضجة وفعالة. <br> <strong>الحاجة اللي بتساعدنا:</strong> قياس مستوى النضج الرقمي عشان نشوف احنا فين مقارنة بالعالم.</p>
+        </div>
+    </section>
+
+    <!-- الخدمات اللي بنقدمها -->
+    <section id="services" style="background: #f8fafc;">
+        <div class="container">
+            <h2 class="section-title">إيه الخدمات اللي بنقدمها؟</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <i class="fas fa-business-time"></i>
+                    <h3>استمرارية الأعمال</h3>
+                    <p>بنعمل خطط عشان الشغل ميوقفش (على مستوى القطاع أو المنتجات)، بالتعاون مع الإدارات المعنية.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>إدارة المخاطر</h3>
+                    <p>بنعمل وبنحدث ملفات المخاطر (التقنية والمؤسسية).</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>المراجعات والامتثال</h3>
+                    <p>بنسهل على إدارات القطاع عملية المراجعات، ونسد الفجوة بين شغلنا وشهادات الأيزو (9000 & 20000).</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-simple"></i>
+                    <h3>قياس النضج الرقمي</h3>
+                    <p>بنقيس مستوانا الرقمي الحقيقي ونقارنه بالمحلي والعالمي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خريطة الطريق (الخطة الزمنية) -->
+    <section id="roadmap">
+        <div class="container">
+            <h2 class="section-title">خريطة الطريق الزمنية</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>⚡ فورًا (أول أسبوعين)</h3>
+                    <ul style="margin-right: 20px; margin-top: 8px;">
+                        <li>تقييم سريع لمدى نضجنا</li>
+                        <li>تشكيل لجنة حوكمة صغيرة</li>
+                        <li>كتابة 3-5 مبادئ حوكمة بسيطة</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h3>📅 خلال 3 شهور</h3>
+                    <ul>
+                        <li>ننزل النسخة الأولى من الاستراتيجية وخرائط الطريق</li>
+                        <li>سياسات بسيطة للمنتجات المهمة</li>
+                        <li>تقارير أداء أولية (نسخة تجريبية)</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h3>🎯 خلال 6-12 شهر</h3>
+                    <ul>
+                        <li>نعمل حوكمة آلية (أتمتة)</li>
+                        <li>مراجعة خارجية عشان نشوف الفجوة مع الأيزو</li>
+                        <li>التحسين المستمر</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القيمة اللي بنضيفها -->
+    <section id="value" style="background: #eef2ff;">
+        <div class="container">
+            <h2 class="section-title">إيه القيمة اللي بنضيفها؟</h2>
+            <p class="section-sub">للمدير التنفيذي وصناع القرار</p>
+            <div class="value-list">
+                <div class="value-item"><i class="fas fa-star-of-life"></i> <span><strong>✅ تميز تقني</strong> – منتجات رقمية كويسة ومتسقة</span></div>
+                <div class="value-item"><i class="fas fa-infinity"></i> <span><strong>✅ استمرارية منضبطة</strong> – منفاجأش بتوقف الشغل</span></div>
+                <div class="value-item"><i class="fas fa-bullseye"></i> <span><strong>✅ تنفيذ كفء</strong> – رؤية واضحة وأهداف محددة</span></div>
+                <div class="value-item"><i class="fas fa-check-circle"></i> <span><strong>✅ جاهزية دائمة</strong> للمراجعات والشهادات العالمية</span></div>
+                <div class="value-item"><i class="fas fa-exclamation-triangle"></i> <span><strong>✅ مخاطر أقل</strong> (تقنية ومؤسسية)</span></div>
+                <div class="value-item"><i class="fas fa-handshake"></i> <span><strong>✅ التزام أعلى</strong> بالتنسيق بين الجميع</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- اتصل بنا -->
+    <section id="contact">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">اتصل بنا أو اطلب الخدمة</h2>
+            <p class="section-sub">احنا شغالين النهاردة عشان نكون جاهزين بكرة</p>
+            <div style="background: white; border-radius: 32px; padding: 40px; max-width: 700px; margin: 0 auto; box-shadow: 0 12px 30px rgba(0,0,0,0.05);">
+                <p style="font-size: 1.2rem;"><i class="fas fa-envelope"></i> الإيميل: <strong>enterprise-architecture@techcompany.com</strong></p>
+                <p style="margin: 20px 0;"><i class="fas fa-calendar-alt"></i> اجتماع تنسيقي: ممكن نعمله خلال <strong>48 ساعة</strong> من الطلب</p>
+                <a href="#" class="btn" style="margin-top: 10px;">اطلب تقييم النضج الرقمي</a>
+                <p style="margin-top: 30px; font-size: 0.9rem;">أو تواصل واتساب: +966 5XXXXXX</p>
+            </div>
+            <div style="margin-top: 40px; padding: 20px; background: #f1f5f9; border-radius: 28px;">
+                <p style="font-weight: 700;">💬 رسالتنا الأخيرة: احنا مش بنرتب الفوضى بس – لأ، احنا بنبني البنية الرقمية اللي تخلي قطاع التقنية يبدع بأمان، ينفذ بكفاءة، ويكبر باستدامة.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 إدارة البنية المؤسسية – الذراع الاستراتيجي لقطاع التقنية | كل الحقوق محفوظة</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">بنية رقمية قوية لمنتج تقني مميز</p>
+    </div>
+</footer>
+
+<!-- زر بسيط للتمرير للأعلى (اختياري) -->
+<script>
+    // smooth scroll للروابط الداخلية
+    document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== '#') {
+                const target = document.querySelector(targetId);
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
